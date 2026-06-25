@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Página de links pessoais de Breno Celestino. Conecte-se comigo no LinkedIn, GitHub e VSCO.">
+    <meta name="author" content="Breno Celestino">
+    <meta property="og:title" content="Breno Celestino | Links">
+    <meta property="og:description" content="Conecte-se comigo através das minhas redes sociais.">
+    <meta property="og:type" content="website">
+    <title>Breno Celestino | Links</title>
+    
+    <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Animated Blobs -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="container">
+        <header class="profile-header">
+            <!-- Profile Image Container -->
+            <div class="avatar-container">
+                <div class="avatar-glow"></div>
+                <!-- Sincronizado automaticamente com sua foto do GitHub -->
+                <img id="profile-img" src="https://github.com/BrenoCelestino.png" alt="Breno Celestino" class="avatar">
+                <div class="avatar-badge">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+            </div>
+            
+            <h1 class="profile-name">Breno Celestino</h1>
+            <p class="profile-bio">Desenvolvedor & Entusiasta Visual</p>
+            <p class="profile-location"><i class="fa-solid fa-location-dot"></i> Brasil</p>
+        </header>
+
+        <!-- Links Section -->
+        <section class="links-section">
+            <!-- LinkedIn Link -->
+            <a href="https://www.linkedin.com/in/brenocelestino/" target="_blank" rel="noopener noreferrer" class="link-card linkedin-card">
+                <div class="card-icon">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </div>
+                <div class="card-content">
+                    <h2>LinkedIn</h2>
+                    <p>Conexões profissionais e carreira</p>
+                </div>
+                <div class="card-arrow">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+            </a>
+
+            <!-- GitHub Link -->
+            <a href="https://github.com/BrenoCelestino" target="_blank" rel="noopener noreferrer" class="link-card github-card">
+                <div class="card-icon">
+                    <i class="fa-brands fa-github"></i>
+                </div>
+                <div class="card-content">
+                    <h2>GitHub</h2>
+                    <p>Repositórios e projetos open-source</p>
+                </div>
+                <div class="card-arrow">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+            </a>
+
+            <!-- VSCO Link -->
+            <a href="https://vsco.co/brenocelestinop/gallery" target="_blank" rel="noopener noreferrer" class="link-card vsco-card">
+                <div class="card-icon">
+                    <!-- SVG VSCO Logo Oficial -->
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                        <path d="M12 0a12 12 0 100 24 12 12 0 000-24zm0 21.6a9.6 9.6 0 110-19.2 9.6 9.6 0 010 19.2zm-2.4-9.6a2.4 2.4 0 114.8 0 2.4 2.4 0 01-4.8 0z" />
+                        <circle cx="12" cy="12" r="6" stroke="currentColor" stroke-width="1.2" fill="none" />
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <h2>VSCO</h2>
+                    <p>Galeria de fotos e registros visuais</p>
+                </div>
+                <div class="card-arrow">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+            </a>
+        </section>
+
+        <!-- Utility Buttons (Share & QR Code) -->
+        <section class="utilities">
+            <button id="share-btn" class="util-btn" title="Compartilhar Perfil">
+                <i class="fa-solid fa-share-nodes"></i>
+                <span>Compartilhar</span>
+            </button>
+            <button id="qr-btn" class="util-btn" title="Mostrar QR Code">
+                <i class="fa-solid fa-qrcode"></i>
+                <span>QR Code</span>
+            </button>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; <span id="current-year"></span> Breno Celestino. Todos os direitos reservados.</p>
+        </footer>
+    </main>
+
+    <!-- QR Code Modal -->
+    <div id="qr-modal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-modal">&times;</span>
+            <h2>QR Code do Perfil</h2>
+            <p>Escaneie para acessar esta página no celular</p>
+            <div class="qr-container">
+                <!-- O QR Code será gerado dinamicamente via JS -->
+                <div id="qrcode"></div>
+            </div>
+            <p class="qr-fallback-link"></p>
+        </div>
+    </div>
+
+    <!-- Alert Notification (Toast) -->
+    <div id="toast" class="toast">
+        <span id="toast-message">Copiado com sucesso!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
