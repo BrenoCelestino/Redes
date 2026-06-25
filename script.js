@@ -93,14 +93,41 @@ document.addEventListener('DOMContentLoaded', () => {
             // Limpa o container anterior se houver
             qrcodeContainer.innerHTML = '';
             
+            // Cria elemento de loading (spinner)
+            const loader = document.createElement('div');
+            loader.className = 'qr-loader';
+            qrcodeContainer.appendChild(loader);
+
             // Cria imagem de QR Code usando API pública gratuita de alta velocidade
             const qrSize = 180;
             const qrImg = document.createElement('img');
-            // Usamos cor de QR code personalizada combinando com o tema escuro
-            qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=${qrSize}x${qrSize}&margin=10&data=${encodeURIComponent(pageUrl)}`;
             qrImg.alt = 'QR Code de Breno Celestino';
-            qrImg.loading = 'lazy';
+            qrImg.style.display = 'none'; // Esconde até carregar
             
+            // Quando a imagem terminar de carregar
+            qrImg.onload = () => {
+                loader.remove();
+                qrImg.style.display = 'block';
+                qrImg.animate([
+                    { opacity: 0 },
+                    { opacity: 1 }
+                ], {
+                    duration: 300,
+                    easing: 'ease-out'
+                });
+            };
+
+            // Caso ocorra algum erro no carregamento da imagem (ex: sem conexão)
+            qrImg.onerror = () => {
+                loader.remove();
+                const errorMsg = document.createElement('div');
+                errorMsg.className = 'qr-error-msg';
+                errorMsg.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i><p>Erro ao carregar</p>';
+                qrcodeContainer.appendChild(errorMsg);
+            };
+
+            // Define o source para iniciar o download
+            qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=${qrSize}x${qrSize}&margin=10&data=${encodeURIComponent(pageUrl)}`;
             qrcodeContainer.appendChild(qrImg);
             
             if (qrFallbackLink) {
